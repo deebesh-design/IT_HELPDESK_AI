@@ -1,0 +1,52 @@
+name: CI/CD Pipeline
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test-and-build:
+    name: Backend Tests & Frontend Build
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Install backend dependencies
+        working-directory: backend
+        run: npm ci
+
+      - name: Run backend tests (Jest & Supertest)
+        working-directory: backend
+        env:
+          NODE_ENV: test
+          JWT_SECRET: ci-test-jwt-secret-key-at-least-32-chars
+        run: npm test
+
+      - name: Install frontend dependencies
+        working-directory: frontend
+        run: npm ci
+
+      - name: Build frontend for production
+        working-directory: frontend
+        env:
+          VITE_API_BASE_URL: ${{ vars.VITE_API_BASE_URL || 'http://localhost:5000/api' }}
+        run: npm run build
+
+  # Manual Deployment Reference (Disabled by default - configure secrets & enable if desired)
+  deploy-ready-check:
+    name: Deployment Configuration Verification
+    needs: test-and-build
+    runs-on: ubuntu-latest
+    if: false
+    steps:
+      - name: Trigger Render Deploy Hook (Optional)
+        run: echo "Configure RENDER_DEPLOY_HOOK_URL and VERCEL_TOKEN when ready for automated deployment."

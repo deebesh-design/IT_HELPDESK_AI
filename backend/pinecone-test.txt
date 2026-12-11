@@ -1,0 +1,13 @@
+﻿Campus Wi-Fi Troubleshooting Guide
+
+Problem: Unable to connect to campus Wi-Fi.
+
+Solution:
+1. Open Windows Settings.
+2. Navigate to Network and Internet.
+3. Open Wi-Fi settings.
+4. Forget the saved campus Wi-Fi network.
+5. Reconnect using your university credentials.
+6. If the issue continues, contact the IT Helpdesk.
+
+Category: Network
